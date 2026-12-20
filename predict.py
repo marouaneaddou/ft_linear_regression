@@ -9,13 +9,12 @@ def predict( theta0, theta1, km ):
     return round(theta0 + theta1 * km, 2)
 
 def main():
-    x = input("Enter a number:")
     try:
-        km = float( x )
+        km = float(input("Enter mileage (km): "))
         theta0, theta1 = load_parameters()
         print( predict( theta0, theta1, km / 100000))
     except ValueError:
-        print("Input is not a number")
+        print("Invalid mileage. Please enter a valid number")
     except FileNotFoundError:
         print("File not found")
 
