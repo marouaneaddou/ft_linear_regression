@@ -1,26 +1,59 @@
 
 import csv 
+import json 
 
-def read_dataset() -> list[dict[str,int]]:
+def read_dataset() -> list[dict[str,float]]:
     dataset = []
     with open("data.csv", "r") as f:
         data = csv.DictReader(f)
         for row in data:
             dataset.append( {
-                'km' : int( row['km']),
-                'price' : int( row['price']),
+                'km' : float( row['km']) / 100000,
+                'price' : float( row['price'] ),
             } )
     return dataset
 
-def cost( theta0, theta1, dataset ) -> float:
+def cost( theta0, theta1, dataset, length ) -> float:
     sum_erros = 0.0
-    length = len(dataset)
     for i in range( length ):
         sum_erros += (dataset[i]['price'] - (theta0 + theta1* dataset[i]['km']))** 2
     return sum_erros / (2 * length)
 
+def devivative_theta1( oldTheta0, oldTheta1, dataset, length ) -> float:
+    total = 0.0
+    for i in range( length ):
+        total += ((oldTheta0 + oldTheta1 * dataset[i]['km']) - dataset[i]['price']) * dataset[i]['km']
+    return total / length
+
+def devivative_theta0( oldTheta0, oldTheta1, dataset, length ) -> float:
+    total = 0.0
+    for i in range( length ):
+        total +=  (oldTheta0 + oldTheta1* dataset[i]['km']) - dataset[i]['price']
+    return total / length
+
+def gradient_descent( oldTheta0, oldTheta1, dataset, length ) ->list[float]:
+    l_rate = 0.1
+    d_theta0 = oldTheta0 - ( l_rate * devivative_theta0( oldTheta0, oldTheta1, dataset, length ) )
+    d_theta1 = oldTheta1 - ( l_rate * devivative_theta1( oldTheta0, oldTheta1, dataset, length ) )
+    return [ d_theta0, d_theta1 ]
+
+
 def main():
     dataset = read_dataset()
-    print( cost(1,1,dataset) )
+    theta0 = 0.0
+    theta1 = 0.0
+    length = len( dataset )
+    for i in range(1000):
+        theta0, theta1 = gradient_descent( theta0, theta1, dataset, length )
+        if i % 100 == 0:
+            current_cost = cost( theta0, theta1, dataset, length )
+            print(f"Iteration {i}: Cost = {current_cost}")
+    thetas = {
+        "theta0"    :   theta0,
+        "theta1"    :   theta1
+    }
+    with open("thetas.json", "w") as f:
+        json.dump( thetas, f,indent=4 )
 
-main()
+if __name__ == "__main__":
+    main()
