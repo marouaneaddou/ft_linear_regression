@@ -49,8 +49,8 @@ def main():
             current_cost = cost( theta0, theta1, dataset, length )
             print(f"Iteration {i}: Cost = {current_cost}")
     thetas = {
-        "theta0"    :   round(theta0, 2),
-        "theta1"    :   round(theta1, 2)
+        "theta0"    :   theta0,
+        "theta1"    :   theta1 / 100000
     }
     with open("thetas.json", "w") as f:
         json.dump( thetas, f,indent=4 )
