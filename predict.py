@@ -16,7 +16,7 @@ def main():
     except ValueError:
         print("Invalid mileage. Please enter a valid number")
     except FileNotFoundError:
-        print("File not found")
+        print("Please run the training program first.")
 
 if __name__ == "__main__":
     main()
