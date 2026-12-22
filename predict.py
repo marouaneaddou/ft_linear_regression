@@ -2,7 +2,7 @@ import json
 
 
 def load_parameters():
-    with open("thetas.json", "r") as file:
+    with open("parameters.json", "r") as file:
         data = json.load(file)
     return data["theta0"], data["theta1"]
 

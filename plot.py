@@ -1,11 +1,9 @@
 import matplotlib.pyplot as plt
-from train import read_dataset
+from evaluate import load_data
 from predict import load_parameters
 
 
-def plot(dataset, theta0, theta1):
-    km = [row["km"] for row in dataset]
-    prices = [row["price"] for row in dataset]
+def plot(km, prices, theta0, theta1):
     plt.scatter(km, prices, label="Actual data")
 
     points = [min(km), max(km)]
@@ -26,10 +24,10 @@ def plot(dataset, theta0, theta1):
 
 
 def main():
-    dataset = read_dataset()
+    km, prices = load_data()
     theta0, theta1 = load_parameters()
 
-    plot(dataset, theta0, theta1)
+    plot(km, prices, theta0, theta1)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@ import csv
 import json
 
 
-def read_dataset() -> list[dict[str, float]]:
+def load_data() -> list[dict[str, float]]:
     dataset = []
     with open("data.csv", "r") as f:
         data = csv.DictReader(f)
@@ -56,7 +56,7 @@ def gradient_descent(oldTheta0, oldTheta1, dataset, length) -> list[float]:
 
 def main():
     try:
-        dataset = read_dataset()
+        dataset = load_data()
         theta0 = 0.0
         theta1 = 0.0
         length = len(dataset)
@@ -67,12 +67,12 @@ def main():
             if i % 100 == 0:
                 current_cost = cost(theta0, theta1, dataset, length)
                 print(f"Iteration {i}: Cost = {current_cost}")
-        thetas = {
+        parameters = {
             "theta0": theta0,
             "theta1": theta1
         }
-        with open("thetas.json", "w") as f:
-            json.dump(thetas, f, indent=4)
+        with open("parameters.json", "w") as f:
+            json.dump(parameters, f, indent=4)
     except FileNotFoundError:
         print("File not found")
 

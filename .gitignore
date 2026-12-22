@@ -1,3 +1,4 @@
 .venv
-thetas.json
+parameters.json
 regression.png
+__pycache__/
